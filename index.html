@@ -160,12 +160,65 @@ footer p{line-height:1.7}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%) translateY(20px);background:#212121;color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media(max-width:640px){.services{grid-template-columns:repeat(2,1fr)}.logo span{display:none}.slide{padding:22px 18px 36px}}
+
+.freemcq{background:linear-gradient(135deg,#0b2a5b,#123f7d);color:#fff;border-radius:16px;margin-top:16px;padding:20px 18px;box-shadow:0 4px 16px rgba(11,42,91,.25)}
+.freemcq h2{font-size:21px;margin-bottom:6px}
+.freemcq .sub{opacity:.92;font-size:14px;margin-bottom:14px}
+.fqcard{background:#fff;color:#17233b;border-radius:14px;padding:16px}
+.fqmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#b8860b;margin-bottom:8px}
+.fqbar{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.fqbar i{display:block;height:100%;background:linear-gradient(90deg,#f5b301,#ff7a00);transition:width .3s}
+.fqtext{font-size:17px;font-weight:800;line-height:1.5;margin-bottom:12px}
+.fqopts{display:grid;gap:9px}
+.fqopt{text-align:left;background:#f4f7fc;border:2px solid #dbe4f0;border-radius:11px;padding:12px 14px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.fqopt:hover{border-color:#f5b301}
+.fqopt.right{background:#e7f8ee;border-color:#22a55b;color:#0d6b38}
+.fqopt.wrong{background:#fdecec;border-color:#e5484d;color:#9c1c20}
+.fqopt:disabled{cursor:default;opacity:1}
+.fqexp{display:none;margin-top:12px;background:#fff8e1;border:1px solid #f0d48a;border-radius:11px;padding:11px 13px;font-size:14px;line-height:1.55}
+.fqnext{display:none;margin-top:14px;width:100%;background:#ff7a00;color:#fff;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:900;cursor:pointer}
+.fqresult{text-align:center;padding:8px 2px}
+.fqresult .score{font-size:34px;font-weight:900;color:#0b2a5b;margin:6px 0}
+.fqresult p{font-size:14.5px;line-height:1.6;color:#3c4a63}
+.fqcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.fqcta button,.fqcta a{border:0;border-radius:11px;padding:12px 18px;font-size:15px;font-weight:900;cursor:pointer;text-decoration:none}
+.fqbuy{background:#ff7a00;color:#fff}.fqwa{background:#22a55b;color:#fff}.fqagain{background:#e8edf5;color:#17233b}
+
+.pricelist{background:#fff;border-radius:16px;margin-top:16px;padding:18px;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.pricelist h2{font-size:20px;margin-bottom:6px}
+.pricelist .sub{color:#5b6b82;font-size:14px;line-height:1.55;margin-bottom:14px}
+.plgroup{font-weight:900;color:#0b2a5b;margin:16px 0 8px;font-size:15px}
+.plrow{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #e3eaf4;border-radius:12px;margin-bottom:8px;background:#fbfcfe}
+.plrow .info{flex:1;min-width:0}
+.plrow .name{font-weight:800;font-size:15px;cursor:pointer}
+.plrow .meta2{color:#71809a;font-size:12.5px;margin-top:2px}
+.plprice{font-size:19px;font-weight:900;color:#ff7a00;white-space:nowrap}
+.plprice small{font-size:12px;color:#71809a;font-weight:700;display:block;text-align:right}
+.plbuy{background:#ff7a00;color:#fff;border:0;border-radius:10px;padding:10px 13px;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
+.plnote{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;margin-top:12px}
+@media(max-width:480px){.plbuy{padding:9px 10px}.plprice{font-size:17px}}
+
+.fqcircle{width:128px;height:128px;border-radius:50%;margin:10px auto;background:conic-gradient(#ff7a00 var(--pct),#e8edf5 0);display:flex;align-items:center;justify-content:center}
+.fqcircle .in{width:102px;height:102px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fqcircle .num{font-size:30px;font-weight:900;color:#0b2a5b;line-height:1}
+.fqcircle .of{font-size:12px;color:#71809a;font-weight:800;margin-top:3px}
+.fqgrade{font-size:18px;font-weight:900;color:#0b2a5b;margin:4px 0}
+.fqbreak{text-align:left;margin:14px 0;display:grid;gap:7px}
+.fqbreak .row2{display:flex;justify-content:space-between;gap:10px;background:#f4f7fc;border:1px solid #e3eaf4;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700}
+.fqweak{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.65;text-align:left}
+
+.fqstart label{display:block;font-size:13.5px;font-weight:800;color:#3c4a63;margin:12px 0 5px}
+.fqstart input,.fqstart select{width:100%;box-sizing:border-box;border:2px solid #dbe4f0;border-radius:11px;padding:12px 14px;font-size:15.5px;background:#fbfcfe}
+.fqstart input:focus,.fqstart select:focus{outline:none;border-color:#f5b301}
+.fqprivacy{font-size:12.5px;color:#71809a;line-height:1.55;margin-top:10px}
+.fqskip{width:100%;margin-top:9px;background:#e8edf5;color:#17233b;border:0;border-radius:11px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}
+.fqwho{font-size:15px;font-weight:800;color:#3c4a63;margin-top:2px}
 </style>
 </head>
 <body>
 <div class="topstrip"><div class="in">
   <span>🏪 Pictee Official Store — SSC 2027 গাইড</span>
-  <span><a href="https://ssc2027guide.picteeai.online/" target="_blank" rel="noopener">গাইড ওয়েবসাইট</a> · <a href="https://wa.me/8801992814156" target="_blank" rel="noopener">সাহায্য: WhatsApp</a></span>
+  <span><a href="#freeMcq">🎁 ফ্রি নমুনা MCQ</a> · <a href="https://wa.me/8801992814156" target="_blank" rel="noopener">সাহায্য: WhatsApp</a></span>
 </div></div>
 
 <header><div class="hrow">
@@ -176,6 +229,19 @@ footer p{line-height:1.7}
 </div></header>
 
 <main class="wrap">
+  <section class="freemcq" id="freeMcq">
+    <h2>🎁 ফ্রি নমুনা MCQ — কেনার আগে নিজেকে যাচাই করো</h2>
+    <p class="sub">৩০টা প্রশ্ন, সব বিভাগের নানা বিষয় থেকে। উত্তর দিলেই সঙ্গে সঙ্গে সঠিক/ভুল আর ব্যাখ্যা দেখবে। পুরো বইয়ে প্রতিটা অধ্যায়ে এমন ৩০টা করে MCQ আছে — প্রতি বই মাত্র ৩০–৪৫ টাকা।</p>
+    <div class="fqcard" id="fqCard"></div>
+  </section>
+
+  <section class="pricelist" id="priceList">
+    <h2>📋 শেষ সময়ের শর্ট সাজেশন — কোন বিষয় কত টাকা?</h2>
+    <p class="sub">এগুলো ছাপানো বই নয়, <b>শেষ সময়ের শর্ট সাজেশনসহ Digital গাইড</b> — কোন অধ্যায় আগে পড়বে, Top প্রশ্ন কোনগুলো, সঙ্গে MCQ/CQ অনুশীলন। সব একসঙ্গে নিতে হবে না, <b>যে বিষয়ে দুর্বল শুধু সেই একটাই আলাদা নেওয়া যাবে।</b> পছন্দের বইয়ের পাশে <b>“একটা নিই”</b> চাপ দিলেই অর্ডার শুরু হবে।</p>
+    <div id="plBody"></div>
+    <div class="plnote">💡 একটা বিষয় নিলেও একই সুবিধা: অগ্রাধিকার অনুযায়ী অধ্যায় সাজানো, সহজ পাঠ, উদাহরণ, Top প্রশ্ন, অধ্যায়প্রতি ৩০ MCQ আর CQ উত্তরসহ। কোনো গাইডই কমন পড়ার গ্যারান্টি দিতে পারে না — এটি NCTB মূল বইয়ের পাশাপাশি শেষ সময়ের প্রস্তুতি গোছানোর সাজেশন। Delivery charge নেই, WhatsApp-এ access পাঠানো হয়। অর্ডার/সাহায্য: <a href="https://wa.me/8801992814156" target="_blank" rel="noopener"><b>WhatsApp 01992-814156</b></a></div>
+  </section>
+
   <div class="carousel" id="carousel">
     <div class="slides" id="slides">
       <div class="slide s1">
@@ -184,9 +250,9 @@ footer p{line-height:1.7}
         <button class="cta" type="button" data-open="bundle">এখনই নাও →</button>
       </div>
       <div class="slide s2">
-        <h2>MCQ দিলেই Charon বলবে সঠিক না ভুল! 🔊</h2>
-        <p>গাইড ওয়েবসাইটে quiz খেলো — সঠিক হলে অভিনন্দন, ভুল হলে উৎসাহ</p>
-        <a class="cta" href="https://ssc2027guide.picteeai.online/" target="_blank" rel="noopener">গাইড খুলো →</a>
+        <h2>🎁 ফ্রি নমুনা MCQ — আগে নিজেকে যাচাই করো!</h2>
+        <p>Shop-এই ৩০টা MCQ ফ্রি, উত্তরসহ। ভালো লাগলে প্রতি বই মাত্র ৩০–৪৫ টাকা</p>
+        <a class="cta" href="#freeMcq">ফ্রি MCQ দাও →</a>
       </div>
       <div class="slide s3">
         <h2>প্রতিটা বই মাত্র ৩০–৪৫ টাকা</h2>
@@ -219,6 +285,8 @@ footer p{line-height:1.7}
     <div class="svc"><span class="ic">🚚</span>Delivery Charge ফ্রি<small>Digital বই, কুরিয়ার লাগে না</small></div>
     <div class="svc"><span class="ic">💬</span>সরাসরি Support<small>সমস্যা হলে WhatsApp করো</small></div>
   </div>
+
+
 
   <div id="recentWrap"></div>
 
@@ -266,12 +334,12 @@ footer p{line-height:1.7}
 <footer><div class="wrap">
   <div><h4>Pictee Shop</h4><p>SSC 2027 ছাত্রছাত্রীদের জন্য সাজানো পূর্ণাঙ্গ প্রস্তুতি গাইড। ১৬ বই, ২৪৬ অধ্যায়, MCQ ৭,৩৮০, CQ ১,২৩০।</p></div>
   <div><h4>দ্রুত link</h4>
-    <a href="https://ssc2027guide.picteeai.online/" target="_blank" rel="noopener">📚 গাইড ওয়েবসাইট</a>
+    <a href="#freeMcq">🎁 ফ্রি নমুনা MCQ</a>
     <a href="https://chat.whatsapp.com/LT3VvqnHv5D4s9dsys7W68" target="_blank" rel="noopener">💬 WhatsApp গ্রুপ (দৈনিক আপডেট)</a>
     <a href="https://wa.me/8801992814156" target="_blank" rel="noopener">🛒 Order / Support</a>
   </div>
   <div><h4>পেমেন্ট ও Delivery</h4><p>bKash / Nagad<br>Digital delivery WhatsApp-এ<br>Delivery charge: ফ্রি<br>সারা বাংলাদেশ</p></div>
-  <div><h4>যোগাযোগ</h4><p>WhatsApp: 01992-814156<br>ওয়েবসাইট: ssc2027guide.picteeai.online<br>প্রকাশক: Pictee</p></div>
+  <div><h4>যোগাযোগ</h4><p>WhatsApp: 01992-814156<br>ওয়েবসাইট: shop.picteeai.online<br>প্রকাশক: Pictee</p></div>
 </div>
 <div class="copy">© 2026 Pictee • SSC 2027 প্রস্তুতি গাইড • এটি Pictee-র নিজস্ব গাইড, NCTB মূল বইয়ের বিকল্প নয় — মূল বইয়ের পাশাপাশি পড়ো।</div>
 </footer>
@@ -587,6 +655,130 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 renderBooks(); renderCart(); renderRecent();
+/* free sample MCQ on shop */
+const FREE_MCQ = [
+ {s:"বাংলা ১ম পত্র",q:"‘অপরিচিতা’ গল্পের লেখক কে?",o:["শরৎচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","মানিক বন্দ্যোপাধ্যায়"],a:1,e:"‘অপরিচিতা’ রবীন্দ্রনাথ ঠাকুরের বিখ্যাত ছোটগল্প।"},
+ {s:"English",q:"She ___ to school every day.",o:["go","goes","going","gone"],a:1,e:"Subject ‘She’ third person singular, তাই present indefinite-এ verb-এর সঙ্গে s/es যোগ হয়: goes।"},
+ {s:"গণিত",q:"x² − 5x + 6 = 0 সমীকরণের মূলদ্বয় কোনটি?",o:["2 ও 3","−2 ও −3","1 ও 6","−1 ও −6"],a:0,e:"x² − 5x + 6 = (x−2)(x−3), তাই x = 2 অথবা x = 3।"},
+ {s:"ICT",q:"1 byte সমান কত bit?",o:["4 bit","8 bit","16 bit","1024 bit"],a:1,e:"1 byte = 8 bit। আর 1024 byte = 1 kilobyte (KB)।"},
+ {s:"পদার্থবিজ্ঞান",q:"বলের SI একক কোনটি?",o:["জুল","ওয়াট","নিউটন","প্যাসকেল"],a:2,e:"বলের SI একক নিউটন (N)। জুল কাজ/শক্তির, ওয়াট ক্ষমতার একক।"},
+ {s:"রসায়ন",q:"কোনো দ্রবণের pH মান 7-এর কম হলে দ্রবণটি—",o:["ক্ষারীয়","নিরপেক্ষ","অম্লীয়","লবণাক্ত"],a:2,e:"pH < 7 হলে অম্লীয়, pH = 7 নিরপেক্ষ, pH > 7 ক্ষারীয়।"},
+ {s:"জীববিজ্ঞান",q:"সালোকসংশ্লেষণ হয় কোন অঙ্গাণুতে?",o:["মাইটোকন্ড্রিয়া","রাইবোসোম","ক্লোরোপ্লাস্ট","নিউক্লিয়াস"],a:2,e:"ক্লোরোপ্লাস্টে ক্লোরোফিল থাকে, সেখানেই সালোকসংশ্লেষণ হয়।"},
+ {s:"বাংলাদেশ ও বিশ্বপরিচয়",q:"বাংলাদেশের স্বাধীনতা দিবস কোনটি?",o:["১৬ ডিসেম্বর","২৬ মার্চ","২১ ফেব্রুয়ারি","১৪ ডিসেম্বর"],a:1,e:"২৬ মার্চ স্বাধীনতা দিবস, আর ১৬ ডিসেম্বর বিজয় দিবস।"},
+ {s:"অর্থনীতি",q:"যোগান স্থির থাকলে চাহিদা বাড়লে দাম সাধারণত—",o:["কমে","বাড়ে","একই থাকে","শূন্য হয়"],a:1,e:"যোগান একই থাকলে চাহিদা বাড়লে ক্রেতার প্রতিযোগিতায় দাম বাড়ে।"},
+ {s:"ICT",q:"বাইনারি সংখ্যা (1010)₂-এর দশমিক মান কত?",o:["8","10","12","5"],a:1,e:"1010₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10।"} ,
+ {s:"বাংলা ২য় পত্র",q:"‘বিদ্যালয়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",o:["বিদ্যা + আলয়","বিদ্ + আলয়","বিদ্যা + লয়","বিদ্যাল + য়"],a:0,e:"বিদ্যা + আলয় = বিদ্যালয় (আ + আ = আ)।"},
+ {s:"বাংলা ১ম পত্র",q:"‘আমার পথ’ প্রবন্ধের লেখক কে?",o:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","প্রমথ চৌধুরী","বেগম রোকেয়া"],a:1,e:"‘আমার পথ’ কাজী নজরুল ইসলামের প্রবন্ধ।"},
+ {s:"English 2nd Paper",q:"Passive form of ‘He wrote a letter’ is—",o:["A letter is written by him","A letter was written by him","A letter has written by him","A letter wrote by him"],a:1,e:"Past indefinite passive: was/were + verb-এর past participle (written)।"},
+ {s:"English 1st Paper",q:"Synonym of ‘candid’ is—",o:["frank","rude","clever","silent"],a:0,e:"Candid মানে অকপট/সোজাসাপটা, synonym frank।"},
+ {s:"গণিত",q:"log₂ 8-এর মান কত?",o:["2","3","4","8"],a:1,e:"2³ = 8, তাই log₂ 8 = 3।"},
+ {s:"গণিত",q:"বৃত্তের পরিধি নির্ণয়ের সূত্র কোনটি?",o:["πr²","2πr","πd²","2πr²"],a:1,e:"পরিধি = 2πr, আর ক্ষেত্রফল = πr²।"},
+ {s:"উচ্চতর গণিত",q:"x²-এর অন্তরজ (derivative) কোনটি?",o:["x","2x","x²/2","2"],a:1,e:"d/dx (xⁿ) = n·xⁿ⁻¹, তাই d/dx (x²) = 2x।"},
+ {s:"ICT",q:"CPU-এর পূর্ণরূপ কোনটি?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],a:0,e:"CPU = Central Processing Unit, কম্পিউটারের মস্তিষ্ক বলা হয়।"},
+ {s:"পদার্থবিজ্ঞান",q:"পৃথিবীতে অভিকর্ষজ ত্বরণ g-এর মান প্রায়—",o:["8.9 m/s²","9.8 m/s²","10.8 m/s²","6.7 m/s²"],a:1,e:"g ≈ 9.8 m/s² (অনেক হিসাবে 10 ধরা হয়)।"},
+ {s:"পদার্থবিজ্ঞান",q:"ক্ষমতার (Power) SI একক কোনটি?",o:["জুল","নিউটন","ওয়াট","অ্যাম্পিয়ার"],a:2,e:"ক্ষমতার একক ওয়াট (W) = জুল/সেকেন্ড।"},
+ {s:"রসায়ন",q:"কার্বনের পারমাণবিক সংখ্যা কত?",o:["4","6","8","12"],a:1,e:"কার্বনের পারমাণবিক সংখ্যা 6, পারমাণবিক ভর প্রায় 12।"},
+ {s:"রসায়ন",q:"সাধারণ খাবার লবণের রাসায়নিক সংকেত—",o:["KCl","NaCl","CaCO₃","NaOH"],a:1,e:"খাবার লবণ সোডিয়াম ক্লোরাইড, সংকেত NaCl।"},
+ {s:"জীববিজ্ঞান",q:"মানুষের হৃৎপিণ্ডে প্রকোষ্ঠ কয়টি?",o:["2টি","3টি","4টি","5টি"],a:2,e:"2টি অলিন্দ ও 2টি নিলয়, মোট 4টি প্রকোষ্ঠ।"},
+ {s:"বাংলাদেশ ও বিশ্বপরিচয়",q:"জাতীয় সংসদ ভবনের স্থপতি কে?",o:["মাজহারুল ইসলাম","লুই আই কান","এফ আর খান","হামিদুর রহমান"],a:1,e:"জাতীয় সংসদ ভবনের নকশা করেন মার্কিন স্থপতি লুই আই কান।"},
+ {s:"বাংলাদেশের ইতিহাস",q:"ভাষা আন্দোলন কোন সালে সংঘটিত হয়?",o:["1947","1952","1966","1971"],a:1,e:"1952 সালের 21 ফেব্রুয়ারি ভাষা আন্দোলনের শহিদ দিবস।"},
+ {s:"ভূগোল ও পরিবেশ",q:"বাংলাদেশের জলবায়ু মূলত কোন ধরনের?",o:["মরু জলবায়ু","মৌসুমি জলবায়ু","মেরু জলবায়ু","ভূমধ্যসাগরীয়"],a:1,e:"বাংলাদেশে ক্রান্তীয় মৌসুমি জলবায়ু বিরাজ করে।"},
+ {s:"পৌরনীতি ও নাগরিকতা",q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",o:["26 মার্চ 1971","16 ডিসেম্বর 1972","4 নভেম্বর 1972","10 জানুয়ারি 1972"],a:1,e:"সংবিধান গৃহীত 4 নভেম্বর 1972, কার্যকর 16 ডিসেম্বর 1972।"},
+ {s:"অর্থনীতি",q:"মুদ্রাস্ফীতি হলে টাকার ক্রয়ক্ষমতা সাধারণত—",o:["বাড়ে","কমে","একই থাকে","দ্বিগুণ হয়"],a:1,e:"দাম বাড়লে একই টাকায় কম জিনিস কেনা যায়, অর্থাৎ ক্রয়ক্ষমতা কমে।"},
+ {s:"ইসলাম ও নৈতিক শিক্ষা",q:"পবিত্র কুরআন নাজিল শুরু হয় কোন মাসে?",o:["শাওয়াল","রমজান","মহররম","জিলহজ"],a:1,e:"রমজান মাসে লাইলাতুল কদরে কুরআন নাজিল শুরু হয়।"},
+ {s:"ICT",q:"কোনটি ইনপুট ডিভাইস?",o:["মনিটর","প্রিন্টার","কীবোর্ড","স্পিকার"],a:2,e:"কীবোর্ড দিয়ে তথ্য দেওয়া হয়, তাই এটি ইনপুট ডিভাইস; বাকিগুলো আউটপুট।"}
+
+];
+let fqI = 0, fqScore = 0, fqDone = false, fqResults = [], fqStarted = false;
+let fqStudent = {name:"", school:"", division:""};
+try { fqStudent = JSON.parse(localStorage.getItem("pictee-student") || "{}"); } catch(e) {}
+const fqEsc = t => String(t||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fqCard = document.getElementById("fqCard");
+
+function fqStartScreen(){
+  fqCard.innerHTML = '<div class="fqstart"><div class="fqtext" style="margin-bottom:2px">👋 শুরু করার আগে তোমার পরিচয় দাও</div>'
+    + '<p style="font-size:14px;color:#5b6b82;line-height:1.55;margin:0">নাম আর স্কুল দিলে ফলাফলের কার্ডে তোমার নামসহ স্কোর আসবে, অর্ডারের সময়ও কাজে লাগবে।</p>'
+    + '<label>তোমার নাম</label><input id="fqName" type="text" placeholder="যেমন: মোঃ রাকিব হাসান" value="' + fqEsc(fqStudent.name) + '" autocomplete="name">'
+    + '<label>স্কুলের নাম</label><input id="fqSchool" type="text" placeholder="যেমন: ধুনট সরকারি উচ্চ বিদ্যালয়" value="' + fqEsc(fqStudent.school) + '">'
+    + '<label>বিভাগ</label><select id="fqDivision"><option value="">বিভাগ বেছে নাও</option>'
+    + ["বিজ্ঞান","মানবিক","ব্যবসায় শিক্ষা"].map(d=>'<option' + (fqStudent.division===d?" selected":"") + '>' + d + '</option>').join("")
+    + '</select>'
+    + '<button class="fqnext" id="fqGo" type="button" style="display:block">🎯 ফ্রি ৩০ MCQ শুরু করো</button>'
+    + '<button class="fqskip" id="fqSkip" type="button">নাম ছাড়াই MCQ দাও →</button>'
+    + '<p class="fqprivacy">🔒 তোমার নাম/স্কুল কোথাও পাঠানো বা প্রকাশ করা হবে না। শুধু তোমার ফোনে থাকবে, ফলাফল আর তুমি চাইলে WhatsApp অর্ডারে ব্যবহার হবে।</p></div>';
+  const go = () => {
+    fqStudent = {name:document.getElementById("fqName").value.trim(), school:document.getElementById("fqSchool").value.trim(), division:document.getElementById("fqDivision").value};
+    try { localStorage.setItem("pictee-student", JSON.stringify(fqStudent)); } catch(e) {}
+    fqStarted = true; fqI = 0; fqScore = 0; fqResults = []; fqRender();
+  };
+  document.getElementById("fqGo").onclick = go;
+  document.getElementById("fqSkip").onclick = () => { fqStarted = true; fqI = 0; fqScore = 0; fqResults = []; fqRender(); };
+}
+function fqRender(){
+  if (!fqStarted){ fqStartScreen(); return; }
+  if (fqI >= FREE_MCQ.length){
+    const pct = Math.round(fqScore/FREE_MCQ.length*100);
+    const grade = fqScore >= 24 ? "🏆 দারুণ প্রস্তুতি!" : fqScore >= 15 ? "👍 ভালো শুরু, আরেকটু গোছালেই হবে" : "🌱 শুরুটা হলো, এখন গোছানো প্রস্তুতি দরকার";
+    const msg = fqScore >= 24 ? "তোমার ভিত্তি শক্ত। এবার অধ্যায়ভিত্তিক Top প্রশ্ন আর CQ অনুশীলনেই বোর্ড পরীক্ষায় এগিয়ে থাকবে।"
+      : fqScore >= 15 ? "যে বিষয়গুলোতে ভুল হলো, সেগুলো ধরে অধ্যায়ভিত্তিক অনুশীলন করলেই নম্বর দ্রুত বাড়বে।"
+      : "চিন্তা নেই — ঠিক এজন্যই অগ্রাধিকার অনুযায়ী সাজানো শর্ট সাজেশন, সহজ পাঠ আর MCQ অনুশীলন তৈরি করা হয়েছে।";
+    const bySub = {};
+    fqResults.forEach(r=>{ bySub[r.s]=bySub[r.s]||{ok:0,total:0}; bySub[r.s].total++; if(r.ok) bySub[r.s].ok++; });
+    const weak = Object.keys(bySub).filter(k=>bySub[k].ok < bySub[k].total);
+    const breakHtml = Object.keys(bySub).map(k=>'<div class="row2"><span>' + (bySub[k].ok===bySub[k].total?"✅":"📌") + ' ' + k + '</span><span>' + bn(bySub[k].ok) + '/' + bn(bySub[k].total) + ' সঠিক</span></div>').join("");
+    fqCard.innerHTML = '<div class="fqresult"><div style="font-weight:900">🎉 ফ্রি ৩০ MCQ শেষ — তোমার ফলাফল</div>'
+      + (fqStudent.name ? '<div class="fqgrade" style="margin-top:8px">অভিনন্দন, ' + fqEsc(fqStudent.name) + '!</div>' : '')
+      + ((fqStudent.school || fqStudent.division) ? '<div class="fqwho">' + fqEsc([fqStudent.school, fqStudent.division ? fqStudent.division + " বিভাগ" : ""].filter(Boolean).join(" · ")) + '</div>' : '')
+      + '<div class="fqcircle" style="--pct:' + pct + '%"><div class="in"><div class="num">' + bn(fqScore) + '</div><div class="of">/ ' + bn(FREE_MCQ.length) + ' · ' + bn(pct) + '%</div></div></div>'
+      + '<div class="fqgrade">' + grade + '</div><p>' + msg + '</p>'
+      + '<div class="fqbreak">' + breakHtml + '</div>'
+      + '<div class="fqweak">📚 <b>আরো বিস্তারিত ও ভালো প্রস্তুতির জন্য</b> আমাদের <b>শেষ সময়ের শর্ট সাজেশন</b> নাও — কোন অধ্যায় আগে পড়বে, Top CQ/MCQ কোনগুলো, অধ্যায়প্রতি ৩০ MCQ উত্তর+ব্যাখ্যাসহ, ফোনেই পড়া যাবে।'
+      + (weak.length ? '<br>তোমার ফলাফল অনুযায়ী আগে দেখো: <b>' + weak.slice(0,4).join(", ") + '</b> — শুধু একটা বিষয়ও নেওয়া যাবে, <b>মাত্র ৩০–৪৫ টাকা</b>।' : '<br>সব বিষয়েই ভালো করেছ — এবার Top প্রশ্ন আর CQ অনুশীলনে জোর দাও, <b>প্রতি বিষয় মাত্র ৩০–৪৫ টাকা</b>।')
+      + '<br>১৬ বই, ২৪৬ অধ্যায়, MCQ ৭,৩৮০, CQ ১,২৩০। কোনো গ্যারান্টি নয়, গোছানো প্রস্তুতিই আসল।</div>'
+      + '<div class="fqcta"><button class="fqbuy" type="button" onclick="document.getElementById(\'priceList\').scrollIntoView({behavior:\'smooth\'})">📋 শর্ট সাজেশনের দাম দেখো</button>'
+      + '<a class="fqwa" href="https://wa.me/8801992814156?text=' + encodeURIComponent("আসসালামু আলাইকুম! আমি " + (fqStudent.name || "একজন SSC 2027 শিক্ষার্থী") + (fqStudent.school ? " (" + fqStudent.school + (fqStudent.division ? ", " + fqStudent.division + " বিভাগ" : "") + ")" : "") + "। ফ্রি ৩০ MCQ-তে আমি " + fqScore + "/30 (" + pct + "%) পেয়েছি। শেষ সময়ের শর্ট সাজেশন কিনতে চাই।") + '" target="_blank" rel="noopener">💬 স্কোরসহ WhatsApp-এ অর্ডার</a>'
+      + '<button class="fqagain" type="button" onclick="fqI=0;fqScore=0;fqResults=[];fqRender()">↻ আবার দাও</button></div></div>';
+    return;
+  }
+  const it = FREE_MCQ[fqI]; fqDone = false;
+  fqCard.innerHTML = '<div class="fqmeta"><span>📘 ' + it.s + '</span><span>প্রশ্ন ' + bn(fqI+1) + ' / ' + bn(FREE_MCQ.length) + ' · স্কোর ' + bn(fqScore) + '</span></div>'
+    + '<div class="fqbar"><i style="width:' + (fqI/FREE_MCQ.length*100) + '%"></i></div>'
+    + '<div class="fqtext">' + it.q + '</div><div class="fqopts">'
+    + it.o.map((op,j)=>'<button class="fqopt" type="button" data-j="' + j + '">' + "কখগঘ"[j] + '. ' + op + '</button>').join("")
+    + '</div><div class="fqexp" id="fqExp"></div><button class="fqnext" id="fqNext" type="button">' + (fqI === FREE_MCQ.length-1 ? "ফলাফল দেখো 🎉" : "পরের প্রশ্ন →") + '</button>';
+  fqCard.querySelectorAll(".fqopt").forEach(btn => btn.onclick = () => {
+    if (fqDone) return; fqDone = true;
+    const j = +btn.dataset.j, ok = j === it.a;
+    if (ok) fqScore++; fqResults.push({s:it.s, ok:ok});
+    fqCard.querySelectorAll(".fqopt").forEach((b,k)=>{ b.disabled = true; if (k === it.a) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); });
+    const exp = document.getElementById("fqExp");
+    exp.style.display = "block";
+    exp.innerHTML = (ok ? "✅ <b>সঠিক!</b> " : "❌ <b>ভুল।</b> সঠিক উত্তর: <b>" + it.o[it.a] + "</b>। ") + it.e;
+    const nx = document.getElementById("fqNext");
+    nx.style.display = "block";
+    nx.onclick = () => { fqI++; fqRender();
+ };
+  });
+}
+fqRender();
+/* subject-wise price list */
+(function(){
+  const groups = ["সবার জন্য","বিজ্ঞান","মানবিক"];
+  const icons = {"সবার জন্য":"📚 সবার জন্য (৮টি বই)","বিজ্ঞান":"🔬 বিজ্ঞান বিভাগ (৪টি বই)","মানবিক":"📜 মানবিক বিভাগ (৪টি বই)"};
+  const body = document.getElementById("plBody");
+  body.innerHTML = groups.map(g =>
+    '<div class="plgroup">' + icons[g] + '</div>' +
+    books.filter(b => b[2] === g).map(([slug,name,tag,ch,cq,mcq,price]) =>
+      '<div class="plrow"><div class="info"><div class="name" data-open="' + slug + '">' + name + '</div>'
+      + '<div class="meta2">' + bn(ch) + ' অধ্যায় · MCQ ' + bn(mcq) + ' · CQ ' + bn(cq) + '</div></div>'
+      + '<div class="plprice">৳' + bn(price) + '<small>একটা বই</small></div>'
+      + '<button class="plbuy" type="button" data-buy="' + slug + '">একটা নিই</button></div>'
+    ).join("")
+  ).join("");
+  bindCards(body);
+})();
+
+
 </script>
 </body>
 </html>
