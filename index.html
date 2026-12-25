@@ -213,6 +213,14 @@ footer p{line-height:1.7}
 .fqprivacy{font-size:12.5px;color:#71809a;line-height:1.55;margin-top:10px}
 .fqskip{width:100%;margin-top:9px;background:#e8edf5;color:#17233b;border:0;border-radius:11px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}
 .fqwho{font-size:15px;font-weight:800;color:#3c4a63;margin-top:2px}
+
+.fqvoice{float:right;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.dailytip{background:linear-gradient(135deg,#fff8e1,#fff);border:1.5px solid #f0d48a;border-radius:16px;margin-top:16px;padding:16px 18px;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.dailytip h2{font-size:18px;margin-bottom:4px}
+.dailytip .dmeta{color:#9a7b1e;font-size:12.5px;font-weight:800;margin-bottom:8px}
+.dailytip .dtip{font-size:15.5px;line-height:1.65;color:#26334d}
+.dailytip .dcta{margin-top:10px;font-size:13.5px;color:#5b6b82;line-height:1.55}
+.dailytip .dcta a{color:#e65100;font-weight:900;text-decoration:none}
 </style>
 </head>
 <body>
@@ -230,9 +238,17 @@ footer p{line-height:1.7}
 
 <main class="wrap">
   <section class="freemcq" id="freeMcq">
-    <h2>🎁 ফ্রি নমুনা MCQ — কেনার আগে নিজেকে যাচাই করো</h2>
+    <button class="fqvoice" id="fqVoiceBtn" type="button">🔊 ভয়েস চালু</button><h2>🎁 ফ্রি নমুনা MCQ — কেনার আগে নিজেকে যাচাই করো</h2>
     <p class="sub">৩০টা প্রশ্ন, সব বিভাগের নানা বিষয় থেকে। উত্তর দিলেই সঙ্গে সঙ্গে সঠিক/ভুল আর ব্যাখ্যা দেখবে। পুরো বইয়ে প্রতিটা অধ্যায়ে এমন ৩০টা করে MCQ আছে — প্রতি বই মাত্র ৩০–৪৫ টাকা।</p>
     <div class="fqcard" id="fqCard"></div>
+  </section>
+
+
+  <section class="dailytip" id="dailyTip">
+    <h2>💡 আজকের ফ্রি টিপস</h2>
+    <div class="dmeta" id="dtMeta"></div>
+    <div class="dtip" id="dtText"></div>
+    <div class="dcta">প্রতিদিন নতুন টিপস আসবে — কাল আবার এসো। আর পুরো গোছানো প্রস্তুতির জন্য <a href="#priceList">শেষ সময়ের শর্ট সাজেশন দেখো ↓</a> (একটা বিষয় মাত্র ৩০–৪৫ টাকা)</div>
   </section>
 
   <section class="pricelist" id="priceList">
@@ -718,6 +734,7 @@ function fqRender(){
   if (!fqStarted){ fqStartScreen(); return; }
   if (fqI >= FREE_MCQ.length){
     const pct = Math.round(fqScore/FREE_MCQ.length*100);
+    fqSpeak("ফ্রি ত্রিশ এমসিকিউ শেষ। তোমার স্কোর " + fqScore + ", ত্রিশের মধ্যে। " + (fqScore>=24 ? "দারুণ প্রস্তুতি!" : fqScore>=15 ? "ভালো শুরু, আরেকটু গোছালেই হবে।" : "শুরুটা হলো, এখন গোছানো প্রস্তুতি দরকার।"));
     const grade = fqScore >= 24 ? "🏆 দারুণ প্রস্তুতি!" : fqScore >= 15 ? "👍 ভালো শুরু, আরেকটু গোছালেই হবে" : "🌱 শুরুটা হলো, এখন গোছানো প্রস্তুতি দরকার";
     const msg = fqScore >= 24 ? "তোমার ভিত্তি শক্ত। এবার অধ্যায়ভিত্তিক Top প্রশ্ন আর CQ অনুশীলনেই বোর্ড পরীক্ষায় এগিয়ে থাকবে।"
       : fqScore >= 15 ? "যে বিষয়গুলোতে ভুল হলো, সেগুলো ধরে অধ্যায়ভিত্তিক অনুশীলন করলেই নম্বর দ্রুত বাড়বে।"
@@ -754,6 +771,7 @@ function fqRender(){
     const exp = document.getElementById("fqExp");
     exp.style.display = "block";
     exp.innerHTML = (ok ? "✅ <b>সঠিক!</b> " : "❌ <b>ভুল।</b> সঠিক উত্তর: <b>" + it.o[it.a] + "</b>। ") + it.e;
+    fqSpeak(ok ? "সঠিক উত্তর! " + it.e : "ভুল হয়েছে। সঠিক উত্তর: " + it.o[it.a] + "। " + it.e);
     const nx = document.getElementById("fqNext");
     nx.style.display = "block";
     nx.onclick = () => { fqI++; fqRender();
@@ -761,6 +779,75 @@ function fqRender(){
   });
 }
 fqRender();
+/* voice for MCQ answers */
+let fqVoiceOn = true;
+try { fqVoiceOn = localStorage.getItem("pictee-voice") !== "off"; } catch(e) {}
+const fqVoiceBtn = document.getElementById("fqVoiceBtn");
+function fqVoiceLabel(){ if (fqVoiceBtn) fqVoiceBtn.textContent = fqVoiceOn ? "🔊 ভয়েস চালু" : "🔇 ভয়েস বন্ধ"; }
+fqVoiceLabel();
+if (fqVoiceBtn) fqVoiceBtn.onclick = () => {
+  fqVoiceOn = !fqVoiceOn;
+  try { localStorage.setItem("pictee-voice", fqVoiceOn ? "on" : "off"); } catch(e) {}
+  fqVoiceLabel();
+  if (!fqVoiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  if (fqVoiceOn) fqSpeak("ভয়েস চালু হলো। উত্তর দিলে সঠিক না ভুল, বলে দেব।");
+};
+function fqSpeak(text){
+  if (!fqVoiceOn || !window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "bn-BD"; u.rate = 0.95; u.pitch = 1;
+    const voices = speechSynthesis.getVoices();
+    const bnVoice = voices.find(v => /^bn/i.test(v.lang)) || voices.find(v => /bengali|bangla/i.test(v.name));
+    if (bnVoice) u.voice = bnVoice;
+    speechSynthesis.speak(u);
+  } catch(e) {}
+}
+if (window.speechSynthesis) speechSynthesis.getVoices();
+
+/* daily free tip: rotates by date, new every day */
+const DAILY_TIPS = [
+ ["বাংলা","‘অপরিচিতা’, ‘বিলাসী’, ‘আমার পথ’ — এই তিনটি থেকে জ্ঞানমূলক প্রশ্ন প্রায়ই আসে। লেখক, চরিত্র আর মূলভাব এক লাইনে লিখে রাখো।"],
+ ["English","Seen passage-এ উত্তর খুঁজতে আগে প্রশ্ন পড়ো, তারপর passage-এ keyword মিলিয়ে লাইন খোঁজো — পুরোটা অনুবাদ করতে যেয়ো না, সময় বাঁচবে।"],
+ ["গণিত","প্রতিদিন অন্তত ৫টা অঙ্ক হাতে লিখে করো। গণিতে শুধু দেখে গেলে পরীক্ষার হলে ধাপ ভুল হয়, লিখে করলে ভুল কমে।"],
+ ["ICT","বাইনারি-দশমিক রূপান্তর আর লজিক গেট (AND, OR, NOT) — এই দুই জায়গা থেকে MCQ নিশ্চিত থাকে। সত্যক সারণি মুখস্থ নয়, বুঝে বানাও।"],
+ ["পদার্থবিজ্ঞান","প্রতিটা সূত্রের পাশে একক লিখে অভ্যাস করো। একক মিললেই বুঝবে সূত্র ঠিক পথে আছে, MCQ-তে ভুল অপশন বাদ দেওয়া সহজ হয়।"],
+ ["রসায়ন","পর্যায় সারণির প্রথম ২০টা মৌলের নাম, সংকেত আর পারমাণবিক সংখ্যা ঝরঝরে মুখস্থ রাখো — অনেক প্রশ্ন এখান থেকেই ঘুরিয়ে আসে।"],
+ ["জীববিজ্ঞান","চিত্র আঁকতে হবে এমন প্রশ্নের জন্য হৃৎপিণ্ড, নেফ্রন, পাতার প্রস্থচ্ছেদ — এই তিনটা চিত্র নামসহ অনুশীলন করো।"],
+ ["বাংলাদেশ ও বিশ্বপরিচয়","তারিখ মনে রাখতে ঘটনার ক্রম সাজাও: ১৯৫২ ভাষা আন্দোলন → ১৯৬৬ ছয় দফা → ১৯৬৯ গণঅভ্যুত্থান → ১৯৭১ মুক্তিযুদ্ধ। ক্রম মনে থাকলে তারিখ ভুল হয় না।"],
+ ["সাধারণ","পড়ার সময় ফোন অন্য ঘরে রাখো, ২৫ মিনিট পড়া + ৫ মিনিট বিরতি। একটানা ৩ ঘণ্টার চেয়ে এই পদ্ধতিতে মনে থাকে বেশি।"],
+ ["বাংলা ২য় পত্র","সমাস আর সন্ধির প্রশ্নে আগে শব্দটা ভেঙে দেখো। ভাঙতে পারলেই উত্তর নিজে থেকে বেরিয়ে আসে।"],
+ ["English 2nd Paper","Right form of verb-এ আগে tense চেনো: yesterday/last থাকলে past, every day থাকলে present। সময়ের শব্দই সবচেয়ে বড় clue।"],
+ ["গণিত","জ্যামিতির উপপাদ্য মুখস্থ না করে চিত্র এঁকে ধাপগুলো বোঝো। পরীক্ষায় চিত্র ঠিক থাকলে অর্ধেক নম্বর এমনিতেই আসে।"],
+ ["অর্থনীতি","চাহিদা-যোগানের গ্রাফ আঁকতে শেখো। কোন দিকে রেখা সরলে দাম বাড়ে/কমে — এই একটা ধারণা থেকে অনেক MCQ আসে।"],
+ ["ইতিহাস","শাসকদের নামের পাশে একটা করে কাজ লিখে তালিকা বানাও। যেমন: শেরশাহ — গ্র্যান্ড ট্রাঙ্ক রোড। এভাবে মনে থাকে।"],
+ ["ভূগোল","মানচিত্রে নদী, বন্দর, জেলা চিহ্নিত করে পড়ো। ভূগোলে মানচিত্রভিত্তিক প্রশ্নে ছবি মনে থাকলেই উত্তর সহজ।"],
+ ["পৌরনীতি","সংবিধানের মৌলিক অধিকারগুলো (অনুচ্ছেদ ২৭–৪৪) একবার পড়ে নাও, এখান থেকে সরাসরি প্রশ্ন আসে।"],
+ ["ইসলাম ও নৈতিক শিক্ষা","আয়াত/হাদিসের মূল শিক্ষা এক লাইনে লিখে রাখো। সৃজনশীল প্রশ্নে উদ্দীপকের সঙ্গে মেলাতে এটাই কাজে লাগে।"],
+ ["উচ্চতর গণিত","ত্রিকোণমিতির সূত্রগুলো এক পাতায় লিখে দেয়ালে টাঙাও। প্রতিদিন চোখে পড়লেই মুখস্থ হয়ে যায়।"],
+ ["সাধারণ","ঘুমানোর আগে সারাদিনের পড়া ১০ মিনিট চোখ বুলিয়ে নাও। ঘুমের মধ্যে মস্তিষ্ক সেটা গুছিয়ে রাখে, সকালে মনে থাকে বেশি।"],
+ ["English","প্রতিদিন ৫টা নতুন শব্দ বাক্যসহ শেখো, শুধু অর্থ নয়। বাক্যে ব্যবহার জানলে synonym/antonym দুটোই সহজ হয়।"],
+ ["বাংলা","কবিতার লাইন ব্যাখ্যায় আগে কবি ও কবিতার নাম, তারপর সহজ ভাষায় অর্থ, শেষে মূলভাব — এই তিন ধাপে লিখলেই পূর্ণ নম্বরের কাছাকাছি যাওয়া যায়।"],
+ ["পদার্থবিজ্ঞান","সংখ্যাভিত্তিক MCQ-তে আগে এককগুলো SI-তে নাও (cm→m, g→kg)। বেশিরভাগ ভুল হয় একক না বদলানোর কারণে।"],
+ ["রসায়ন","pH, অম্ল-ক্ষার আর লবণের প্রশ্নে দৈনন্দিন উদাহরণ মনে রাখো: লেবু অম্লীয়, সাবান ক্ষারীয়, খাবার লবণ NaCl।"],
+ ["জীববিজ্ঞান","বৈজ্ঞানিক নামগুলো (যেমন মানুষ: Homo sapiens) আলাদা তালিকা করে পড়ো, এখান থেকে MCQ থাকেই।"],
+ ["ICT","HTML-এর ট্যাগগুলো নিজে লিখে ব্রাউজারে খুলে দেখো। একবার চোখে দেখলে ট্যাগ আর ভুল হয় না।"],
+ ["গণিত","পরীক্ষায় আগে সহজ অঙ্কগুলো শেষ করো, কঠিনটা শেষে রাখো। একটা অঙ্কে আটকে থেকে বাকিগুলোর সময় নষ্ট কোরো না।"],
+ ["সাধারণ","সৃজনশীল প্রশ্নে উদ্দীপকটা দুইবার পড়ো, তারপর কোন অধ্যায়ের প্রশ্ন বুঝে উত্তর সাজাও। উদ্দীপক বুঝলেই ক, খ সহজ হয়ে যায়।"],
+ ["English","Paragraph লেখায় মুখস্থ না করে কাঠামো শেখো: প্রথম লাইনে বিষয়, মাঝে ৫–৬টা পয়েন্ট, শেষে মতামত। যেকোনো বিষয়ে লিখতে পারবে।"],
+ ["বাংলাদেশ ও বিশ্বপরিচয়","জাতীয় দিবসগুলো একসঙ্গে সাজিয়ে পড়ো: ২১ ফেব্রুয়ারি, ২৬ মার্চ, ১৪ ডিসেম্বর, ১৬ ডিসেম্বর — কোনটা কেন, এক লাইনে।"],
+ ["সাধারণ","পরীক্ষার আগের রাতে নতুন কিছু পড়ো না। শুধু নিজের নোট আর Top প্রশ্নগুলো ঝালাই করো, আর ঠিকমতো ঘুমাও — মাথা ঠান্ডা থাকলেই নম্বর ভালো আসে।"]
+];
+(function(){
+  const now = new Date();
+  const dayNo = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+  const tip = DAILY_TIPS[dayNo % DAILY_TIPS.length];
+  const dateBn = now.toLocaleDateString("bn-BD",{day:"numeric",month:"long",weekday:"long"});
+  document.getElementById("dtMeta").textContent = "📅 " + dateBn + " · বিষয়: " + tip[0] + " · প্রতিদিন বদলাবে";
+  document.getElementById("dtText").textContent = tip[1];
+})();
+
 /* subject-wise price list */
 (function(){
   const groups = ["সবার জন্য","বিজ্ঞান","মানবিক"];
