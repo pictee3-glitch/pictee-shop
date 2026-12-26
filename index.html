@@ -354,8 +354,15 @@ footer p{line-height:1.7}
     <a href="https://chat.whatsapp.com/LT3VvqnHv5D4s9dsys7W68" target="_blank" rel="noopener">💬 WhatsApp গ্রুপ (দৈনিক আপডেট)</a>
     <a href="https://wa.me/8801992814156" target="_blank" rel="noopener">🛒 Order / Support</a>
   </div>
-  <div><h4>পেমেন্ট ও Delivery</h4><p>bKash / Nagad<br>Digital delivery WhatsApp-এ<br>Delivery charge: ফ্রি<br>সারা বাংলাদেশ</p></div>
-  <div><h4>যোগাযোগ</h4><p>WhatsApp: 01992-814156<br>ওয়েবসাইট: shop.picteeai.online<br>প্রকাশক: Pictee</p></div>
+  <div><h4>পেমেন্ট ও Delivery</h4><p>bKash / Nagad<br>সব দাম Bangladeshi Taka (BDT)-তে<br>Digital delivery WhatsApp-এ<br>Delivery charge: ফ্রি<br>সারা বাংলাদেশ</p></div>
+  <div><h4>নীতিমালা (Policies)</h4>
+    <a href="about.html">About Us</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="refund.html">Return &amp; Refund Policy</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="delivery.html">Delivery Policy</a>
+  </div>
+  <div><h4>যোগাযোগ / Business Address</h4><p>Pictee Shop<br>Mathurapur, Pirhati, Dhunat,<br>Bogura – 5841, Bangladesh<br>Postal Code: 5841<br>Phone / WhatsApp: 01992-814156<br>Email: pictee3@gmail.com<br>ওয়েবসাইট: shop.picteeai.online</p></div>
 </div>
 <div class="copy">© 2026 Pictee • SSC 2027 প্রস্তুতি গাইড • এটি Pictee-র নিজস্ব গাইড, NCTB মূল বইয়ের বিকল্প নয় — মূল বইয়ের পাশাপাশি পড়ো।</div>
 </footer>
@@ -394,6 +401,7 @@ footer p{line-height:1.7}
       <div><label>জেলা<input id="fDistrict" type="text" placeholder="যেমন: বগুড়া"></label></div>
       <div><label>পেমেন্ট মাধ্যম
         <select id="fPay"><option>bKash</option><option>Nagad</option><option>পরে জানাব</option></select></label></div>
+      <div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="fAgree" type="checkbox" style="width:auto;margin-top:4px"><span>আমি <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, <a href="refund.html" target="_blank" rel="noopener">Return &amp; Refund Policy</a> এবং <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> পড়েছি ও মেনে নিচ্ছি। (I agree to the Terms &amp; Conditions, Return &amp; Refund Policy and Privacy Policy.)</span></label></div>
       <p class="ferr" id="fErr"></p>
     </form>
     <button class="wabtn" id="checkoutBtn" type="button">💬 WhatsApp-এ Order করো</button>
@@ -623,6 +631,7 @@ document.getElementById("checkoutBtn").onclick = ()=>{
   if (!cart.length) { err.textContent = "আগে Cart-এ অন্তত একটা বই যোগ করো।"; err.style.display="block"; return; }
   if (!name) { err.textContent = "তোমার নাম লিখো।"; err.style.display="block"; return; }
   if (!/^01[3-9]\d{8}$/.test(phone)) { err.textContent = "সঠিক ১১ সংখ্যার মোবাইল নম্বর দাও (01 দিয়ে শুরু)।"; err.style.display="block"; return; }
+  if (!document.getElementById("fAgree").checked) { err.textContent = "Order করতে Terms & Conditions, Return & Refund Policy ও Privacy Policy মেনে নেওয়ার checkbox-এ টিক দাও।"; err.style.display="block"; return; }
   err.style.display = "none";
   const msg = orderMsg(cart) + "\n\nনাম: " + name + "\nমোবাইল: " + phone +
     (district ? "\nজেলা: " + district : "") + "\nপেমেন্ট: " + pay +
